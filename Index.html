@@ -1,0 +1,37 @@
+import java.util.Random;
+import java.util.concurrent.TimeUnit;
+
+public class DiceSimulator {
+
+    public static void rollDice() {
+        System.out.println("Бросаем кубики...");
+        
+        try {
+            // Небольшая пауза в 1 секунду для драматического эффекта
+            TimeUnit.SECONDS.sleep(1);
+        } catch (InterruptedException e) {
+            System.out.println("Что-то пошло не так во время броска.");
+        }
+
+        Random random = new Random();
+        
+        // random.nextInt(6) дает числа от 0 до 5, поэтому прибавляем 1
+        int dice1 = random.nextInt(6) + 1;
+        int dice2 = random.nextInt(6) + 1;
+        int total = dice1 + dice2;
+
+        System.out.println("🎲 Кубик 1: " + dice1);
+        System.out.println("🎲 Кубик 2: " + dice2);
+        System.out.println("Сумма: " + total);
+
+        // Проверяем на дубль
+        if (dice1 == dice2) {
+            System.out.println("🎉 Ого, дубль! Вам крупно повезло!");
+        }
+    }
+
+    public static void main(String[] args) {
+        // Точка входа в программу — вызываем наш метод
+        rollDice();
+    }
+}
